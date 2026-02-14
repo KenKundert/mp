@@ -28,7 +28,6 @@ setup(
     data_files = [
         ('man/man1', ['mp.1'])
     ],
-    zip_save = True,
     license = 'GPLv3+',
     install_requires = [
         'appdirs',

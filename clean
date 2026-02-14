@@ -5,7 +5,7 @@ rm -f mp.1 mp.1.rst
 
 # the rest is common to all python directories
 rm -f *.pyc *.pyo .test*.sum expected result install.out
-rm -rf build *.egg-info dist __pycache__ .coverage .coverage-html 
+rm -rf build *.egg-info dist __pycache__ .coverage .coverage-html  .tox
 foreach i (*/clean)
     if ($i == "*/clean") break
     #echo $i

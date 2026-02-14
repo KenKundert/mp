@@ -3,6 +3,7 @@
 from pathlib import Path
 
 media_file_extensions = '.flac .mp3 .ogg .oga .wav .m4a .m4b'.lower().split()
+ignore_files = '*.jpg *.JPG *.jpeg *.nfo *.png README'
 for ext in media_file_extensions:
     assert ext[0] == '.'
 restart_path = Path('.mp-restart').expanduser()

@@ -2,13 +2,14 @@
 
 # Imports {{{1
 from .prefs import (
-    media_file_extensions, restart_path,
+    media_file_extensions, restart_path, ignore_files,
     skip_song_that_was_playing_when_last_killed
 )
 from .metadata import MetaData
 from inform import Error, error, display, join, os_error, warn
 from pathlib import Path
 from time import sleep
+from fnmatch import fnmatch
 try:
     import thread
 except ImportError:
@@ -68,7 +69,11 @@ class Player(object):
                         raise Error(os_error(e))
                 elif path.stem != restart_path.stem:
                     if not self.informer.quiet:
-                        warn('skipping descriptor of unknown type.', culprit=path)
+                        for ignore in ignore_files.split():
+                            if fnmatch(path.name, ignore):
+                                break
+                        else:
+                            warn('skipping descriptor of unknown type.', culprit=path)
             elif path.is_dir():
                 self.add_songs(path.iterdir())
             else:
