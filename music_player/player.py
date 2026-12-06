@@ -67,7 +67,7 @@ class Player(object):
                         )
                     except OSError as e:
                         raise Error(os_error(e))
-                elif path.stem != restart_path.stem:
+                elif not path.stem.startswith('.'):
                     if not self.informer.quiet:
                         for ignore in ignore_files.split():
                             if fnmatch(path.name, ignore):

@@ -49,7 +49,7 @@ class MetaData(object):
                 metadata = ID3(media_filename)
                 self._get_id3_metadata(metadata)
                 return
-            except ID3NoHeaderError:
+            except (ID3NoHeaderError, MutagenError):
                 pass
         except ImportError:
             pass
